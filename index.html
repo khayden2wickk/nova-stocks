@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Stocks</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071426;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#10233d;
+ padding:18px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:25px;font-weight:bold;color:#65a7ff}
+main{max-width:1100px;margin:auto;padding:22px}
+.card{
+ background:#10233d;
+ padding:22px;
+ border-radius:15px;
+ margin-bottom:18px;
+ border:1px solid #29415f;
+}
+input{
+ width:100%;
+ padding:13px;
+ margin:9px 0 16px;
+ background:#071426;
+ color:white;
+ border:1px solid #47617e;
+ border-radius:8px;
+}
+label{font-weight:bold}
+button{
+ background:#287cff;
+ color:white;
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+ margin:3px;
+}
+button:hover{opacity:.85}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+.hidden{display:none!important}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+}
+.muted{color:#a8bad0}
+.hero{
+ background:linear-gradient(120deg,#123d78,#287cff);
+ padding:30px;
+ border-radius:16px;
+ margin-bottom:20px;
+}
+.stock{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ background:#172e4c;
+ padding:13px;
+ border-radius:9px;
+ margin:8px 0;
+ flex-wrap:wrap;
+}
+iframe{
+ width:100%;
+ height:480px;
+ border:0;
+ border-radius:10px;
+}
+#signup{max-width:470px;margin:35px auto}
+.message{color:#ffaaaa}
+footer{text-align:center;padding:25px;color:#a8bad0}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">📈 NOVA STOCKS</div>
+ <nav id="nav" class="hidden">
+  <button onclick="page('home')">Home</button>
+  <button onclick="page('markets')">Markets</button>
+  <button onclick="page('watchlist')">Watchlist</button>
+  <button onclick="page('news')">News</button>
+  <button onclick="logout()">Sign Out</button>
+ </nav>
+</header>
+
+<main>
+
+<section id="signup">
+ <div class="card">
+  <h1>Welcome to Nova Stocks!</h1>
+  <p class="muted">Explore the stock market and discover companies.</p>
+
+  <form id="signupForm">
+   <label>Full Name</label>
+   <input id="name" type="text" placeholder="Your name" required>
+
+   <label>Email Address</label>
+   <input id="email" type="email" placeholder="Your email" required>
+
+   <label>Date of Birth</label>
+   <input id="dob" type="date" required>
+
+   <label>Password</label>
+   <input id="password" type="password" minlength="8"
+    placeholder="At least 8 characters" required>
+
+   <label>Confirm Password</label>
+   <input id="confirm" type="password" minlength="8"
+    placeholder="Confirm password" required>
+
+   <button type="submit" style="width:100%">
+    Create Account
+   </button>
+  </form>
+
+  <p id="message" class="message"></p>
+  <p class="muted">You must be at least 10 years old to use Nova Stocks.</p>
+ </div>
+</section>
+
+<div id="app" class="hidden">
+
+<section id="home" class="page">
+ <div class="hero">
+  <h1 id="welcome">Welcome to Nova Stocks!</h1>
+  <p>Discover companies, explore stock charts and follow the market.</p>
+  <button onclick="page('markets')">Explore Stocks</button>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <h3>📊 Stock Markets</h3>
+   <p class="muted">Explore companies and stock charts.</p>
+   <button onclick="page('markets')">View Markets</button>
+  </div>
+
+  <div class="card">
+   <h3>⭐ Watchlist</h3>
+   <p class="muted">Save your favourite companies.</p>
+   <button onclick="page('watchlist')">My Watchlist</button>
+  </div>
+
+  <div class="card">
+   <h3>📰 Financial News</h3>
+   <p class="muted">Keep up with financial news.</p>
+   <button onclick="page('news')">Read News</button>
+  </div>
+ </div>
+</section>
+
+<section id="markets" class="page hidden">
+ <h1>Stock Markets 📊</h1>
+ <div class="card">
+  <label>Search Companies</label>
+  <input id="search" placeholder="Search Apple, Tesla, Amazon..."
+   oninput="searchStocks()">
+  <div id="results"></div>
+ </div>
+
+ <div class="card">
+  <h2 id="chartTitle">Apple Stock Chart</h2>
+  <iframe id="chart"
+   src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ%3AAAPL&interval=D&theme=dark&style=1&locale=en">
+  </iframe>
+  <p class="muted">Stock information may be delayed.</p>
+ </div>
+</section>
+
+<section id="watchlist" class="page hidden">
+ <h1>My Watchlist ⭐</h1>
+ <div class="card">
+  <div id="savedStocks">No stocks saved yet.</div>
+ </div>
+</section>
+
+<section id="news" class="page hidden">
+ <h1>Financial News 📰</h1>
+ <div class="grid">
+  <div class="card">
+   <h3>Yahoo Finance</h3>
+   <button onclick="window.open('https://finance.yahoo.com/news/','_blank')">Read News</button>
+  </div>
+  <div class="card">
+   <h3>CNBC</h3>
+   <button onclick="window.open('https://www.cnbc.com/markets/','_blank')">Read News</button>
+  </div>
+  <div class="card">
+   <h3>Reuters</h3>
+   <button onclick="window.open('https://www.reuters.com/business/','_blank')">Read News</button>
+  </div>
+ </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+ Nova Stocks | Free Stock Viewing Platform<br>
+ No buying, selling or trading.
+</footer>
+
+<script>
+const companies=[
+ {name:"Apple",symbol:"NASDAQ:AAPL"},
+ {name:"Microsoft",symbol:"NASDAQ:MSFT"},
+ {name:"Tesla",symbol:"NASDAQ:TSLA"},
+ {name:"Amazon",symbol:"NASDAQ:AMZN"},
+ {name:"NVIDIA",symbol:"NASDAQ:NVDA"},
+ {name:"Google",symbol:"NASDAQ:GOOGL"},
+ {name:"Meta",symbol:"NASDAQ:META"},
+ {name:"Netflix",symbol:"NASDAQ:NFLX"},
+ {name:"Coca-Cola",symbol:"NYSE:KO"},
+ {name:"Disney",symbol:"NYSE:DIS"},
+ {name:"Walmart",symbol:"NASDAQ:WMT"},
+ {name:"McDonald's",symbol:"NYSE:MCD"}
+];
+
+document.getElementById("signupForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("name").value.trim();
+ const dob=document.getElementById("dob").value;
+ const password=document.getElementById("password").value;
+ const confirm=document.getElementById("confirm").value;
+ const message=document.getElementById("message");
+
+ const birthday=new Date(dob+"T00:00:00");
+ const today=new Date();
+
+ if(!dob || birthday>today){
+  message.textContent="Enter a valid date of birth.";
+  return;
+ }
+
+ let age=today.getFullYear()-birthday.getFullYear();
+ const month=today.getMonth()-birthday.getMonth();
+
+ if(month<0 || (month===0 && today.getDate()<birthday.getDate())) age--;
+
+ if(age<10){
+  message.textContent="You must be at least 10 years old.";
+  return;
+ }
+
+ if(password.length<8){
+  message.textContent="Password must have at least 8 characters.";
+  return;
+ }
+
+ if(password!==confirm){
+  message.textContent="Passwords do not match.";
+  return;
+ }
+
+ sessionStorage.setItem("novaUser",name);
+ enterApp(name);
+});
+
+function enterApp(name){
+ document.getElementById("signup").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ document.getElementById("nav").classList.remove("hidden");
+ document.getElementById("welcome").textContent="Welcome, "+name+"!";
+ page("home");
+}
+
+function logout(){
+ sessionStorage.removeItem("novaUser");
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("nav").classList.add("hidden");
+ document.getElementById("signup").classList.remove("hidden");
+ document.getElementById("signupForm").reset();
+}
+
+function page(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ if(id==="watchlist") showWatchlist();
+ window.scrollTo(0,0);
+}
+
+function chooseStock(stock){
+ document.getElementById("chartTitle").textContent=stock.name+" Stock Chart";
+ document.getElementById("chart").src=
+ "https://s.tradingview.com/widgetembed/?symbol="+
+ encodeURIComponent(stock.symbol)+
+ "&interval=D&theme=dark&style=1&locale=en";
+ page("markets");
+}
+
+function searchStocks(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const results=document.getElementById("results");
+ results.replaceChildren();
+
+ companies.filter(c=>
+ c.name.toLowerCase().includes(query) ||
+ c.symbol.toLowerCase().includes(query)
+ ).forEach(stock=>{
+  const row=document.createElement("div");
+  row.className="stock";
+
+  const view=document.createElement("button");
+  view.textContent=stock.name+" ("+stock.symbol.split(":")[1]+")";
+  view.onclick=()=>chooseStock(stock);
+
+  const save=document.createElement("button");
+  save.textContent="☆ Save";
+  save.onclick=()=>saveStock(stock);
+
+  row.append(view,save);
+  results.append(row);
+ });
+}
+
+function saveStock(stock){
+ let list=JSON.parse(localStorage.getItem("novaStocksList")||"[]");
+
+ if(!list.some(x=>x.symbol===stock.symbol)){
+  list.push(stock);
+  localStorage.setItem("novaStocksList",JSON.stringify(list));
+ }
+ alert(stock.name+" saved to your watchlist!");
+}
+
+function showWatchlist(){
+ const area=document.getElementById("savedStocks");
+ area.replaceChildren();
+ const list=JSON.parse(localStorage.getItem("novaStocksList")||"[]");
+
+ if(!list.length){
+  area.textContent="No stocks saved yet.";
+  return;
+ }
+
+ list.forEach(stock=>{
+  const row=document.createElement("div");
+  row.className="stock";
+
+  const view=document.createElement("button");
+  view.textContent=stock.name;
+  view.onclick=()=>chooseStock(stock);
+
+  const remove=document.createElement("button");
+  remove.textContent="Remove";
+  remove.onclick=()=>{
+   localStorage.setItem("novaStocksList",
+    JSON.stringify(list.filter(x=>x.symbol!==stock.symbol)));
+   showWatchlist();
+  };
+
+  row.append(view,remove);
+  area.append(row);
+ });
+}
+
+const existing=sessionStorage.getItem("novaUser");
+if(existing) enterApp(existing);
+</script>
+
+</body>
+</html>
